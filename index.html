@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meinungsfreiheit & Zensur in der DDR</title>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --paper: #f5f0e8;
+    --dark: #1a1712;
+    --ink: #2c2820;
+    --red: #8b1a1a;
+    --muted: #6b6355;
+    --accent: #c4a855;
+    --stamp-red: rgba(139,26,26,0.18);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Crimson Pro', Georgia, serif;
+    background: var(--dark);
+    color: var(--paper);
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding: 4rem 2rem;
+    background: var(--dark);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(245,240,232,0.03) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(245,240,232,0.02) 40px);
+    pointer-events: none;
+  }
+
+  .hero-stamp {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--red);
+    text-transform: uppercase;
+    border: 2px solid var(--red);
+    padding: 0.3rem 1rem;
+    margin-bottom: 3rem;
+    opacity: 0.85;
+    transform: rotate(-2deg);
+    display: inline-block;
+  }
+
+  .hero h1 {
+    font-family: 'Special Elite', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    color: var(--paper);
+    max-width: 800px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 span { color: var(--accent); }
+
+  .hero-subtitle {
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: rgba(245,240,232,0.6);
+    max-width: 560px;
+    line-height: 1.6;
+    margin-bottom: 3rem;
+  }
+
+  .hero-years {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.85rem;
+    letter-spacing: 0.25em;
+    color: var(--muted);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(245,240,232,0.3);
+    font-size: 0.75rem;
+    font-family: 'Courier Prime', monospace;
+    letter-spacing: 0.15em;
+    animation: pulse 2.5s ease-in-out infinite;
+  }
+
+  .scroll-hint::after { content: '▼'; font-size: 0.6rem; }
+
+  @keyframes pulse { 0%,100%{opacity:0.3} 50%{opacity:0.7} }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(26,23,18,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(245,240,232,0.1);
+    padding: 0.9rem 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  nav a {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.5);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--accent); }
+
+  /* SECTIONS */
+  section {
+    padding: 6rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(139,26,26,0.3);
+    max-width: 80px;
+  }
+
+  h2 {
+    font-family: 'Special Elite', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    color: var(--paper);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+
+  p {
+    font-size: 1.1rem;
+    line-height: 1.85;
+    color: rgba(245,240,232,0.82);
+    margin-bottom: 1.2rem;
+  }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(245,240,232,0.15), transparent);
+    margin: 0;
+  }
+
+  /* QUOTE */
+  .quote-block {
+    border-left: 3px solid var(--accent);
+    margin: 3rem 0;
+    padding: 1.5rem 2rem;
+    background: rgba(196,168,85,0.05);
+  }
+
+  .quote-block p {
+    font-style: italic;
+    font-size: 1.25rem;
+    color: rgba(245,240,232,0.9);
+    margin-bottom: 0.6rem;
+  }
+
+  .quote-attr {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+  }
+
+  /* TIMELINE */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+    margin-top: 2.5rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 1px;
+    background: rgba(245,240,232,0.15);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 2.5rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.35rem;
+    top: 0.55rem;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--dark);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+
+  .timeline-year {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+
+  .timeline-item h3 {
+    font-family: 'Special Elite', serif;
+    font-size: 1.2rem;
+    color: var(--paper);
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-item p {
+    font-size: 1rem;
+    color: rgba(245,240,232,0.68);
+    margin-bottom: 0;
+  }
+
+  /* CARDS */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.2rem;
+    margin-top: 2.5rem;
+  }
+
+  .card {
+    background: rgba(245,240,232,0.04);
+    border: 1px solid rgba(245,240,232,0.1);
+    padding: 1.6rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.25s, background 0.25s;
+  }
+
+  .card:hover {
+    border-color: rgba(196,168,85,0.4);
+    background: rgba(196,168,85,0.05);
+  }
+
+  .card::before {
+    content: attr(data-num);
+    position: absolute;
+    top: -0.5rem;
+    right: 0.8rem;
+    font-family: 'Special Elite', serif;
+    font-size: 4rem;
+    color: rgba(245,240,232,0.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .card h3 {
+    font-family: 'Special Elite', serif;
+    font-size: 1.1rem;
+    color: var(--paper);
+    margin-bottom: 0.7rem;
+  }
+
+  .card p {
+    font-size: 0.95rem;
+    color: rgba(245,240,232,0.6);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  /* STASI FILE */
+  .file-card {
+    background: var(--paper);
+    color: var(--ink);
+    padding: 2.5rem;
+    position: relative;
+    max-width: 680px;
+    margin: 3rem auto;
+    border-top: 6px solid var(--red);
+  }
+
+  .file-card::before {
+    content: 'STRENG VERTRAULICH';
+    position: absolute;
+    top: 1.2rem;
+    right: 1.5rem;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--red);
+    opacity: 0.6;
+    transform: rotate(1deg);
+  }
+
+  .file-header {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid rgba(44,40,32,0.2);
+  }
+
+  .file-card h3 {
+    font-family: 'Special Elite', serif;
+    font-size: 1.4rem;
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+
+  .file-card p {
+    font-size: 1rem;
+    color: rgba(44,40,32,0.85);
+    line-height: 1.8;
+    margin-bottom: 0.8rem;
+  }
+
+  .redacted {
+    background: var(--ink);
+    color: var(--ink);
+    padding: 0 0.25em;
+    border-radius: 1px;
+    user-select: none;
+  }
+
+  /* BANNER */
+  .banner-section {
+    background: var(--red);
+    padding: 4rem 2rem;
+    text-align: center;
+  }
+
+  .banner-section h2 {
+    font-family: 'Special Elite', serif;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    color: var(--paper);
+    max-width: 700px;
+    margin: 0 auto 1rem;
+  }
+
+  .banner-section p {
+    color: rgba(245,240,232,0.7);
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid rgba(245,240,232,0.1);
+    padding: 3rem 2rem;
+    text-align: center;
+    color: rgba(245,240,232,0.25);
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-stamp">Ministerium für Staatssicherheit · Archiv</div>
+  <h1>Meinungsfreiheit &amp;<br><span>Zensur in der DDR</span></h1>
+  <p class="hero-subtitle">Eine Ausstellung über Kontrolle, Schweigen und den Mut, trotzdem zu sprechen.</p>
+  <p class="hero-years">1949 — 1990</p>
+  <div class="scroll-hint">Scrollen</div>
+</section>
+
+<!-- NAV -->
+<nav>
+  <a href="#kontext">Kontext</a>
+  <a href="#stasi">Stasi</a>
+  <a href="#medien">Medien</a>
+  <a href="#methoden">Methoden</a>
+  <a href="#widerstand">Widerstand</a>
+  <a href="#erbe">Erbe</a>
+</nav>
+
+<!-- KONTEXT -->
+<section id="kontext">
+  <div class="section-label">01 · Hintergrund</div>
+  <h2>Ein Staat, der das Wort kontrolliert</h2>
+  <p>
+    Die Deutsche Demokratische Republik, gegründet 1949 auf dem Gebiet der sowjetischen Besatzungszone, verstand sich als antifaschistischer Arbeiter- und Bauernstaat. Doch hinter der offiziellen Ideologie verbarg sich ein lückenloses System der Überwachung und Kontrolle — besonders des gesprochenen und geschriebenen Wortes.
+  </p>
+  <p>
+    Meinungsfreiheit war in der DDR-Verfassung formal verankert. In der Realität jedoch bedeutete eine abweichende Meinung Berufsverbot, Verhör, Gefängnis — oder die leise, erschöpfende Zermürbung durch den Staatssicherheitsdienst.
+  </p>
+  <div class="quote-block">
+    <p>„Wir müssen alles wissen."</p>
+    <div class="quote-attr">— Erich Mielke, Minister für Staatssicherheit, 1950–1989</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- STASI -->
+<section id="stasi">
+  <div class="section-label">02 · Der Apparat</div>
+  <h2>Das Ministerium für Staatssicherheit</h2>
+  <p>
+    Die Stasi war einer der effektivsten und repressivsten Geheimdienste der Geschichte. Auf 17 Millionen Einwohner kamen am Ende etwa 91.000 hauptamtliche Mitarbeiter — und über 180.000 inoffizielle Informanten, kurz IMs, die Freunde, Nachbarn, sogar Ehepartner bespitzelten.
+  </p>
+
+  <div class="card-grid">
+    <div class="card" data-num="91">
+      <h3>91.000</h3>
+      <p>Hauptamtliche Stasi-Mitarbeiter im Jahr 1989 — mehr pro Einwohner als der KGB in der Sowjetunion.</p>
+    </div>
+    <div class="card" data-num="18">
+      <h3>180.000</h3>
+      <p>Inoffizielle Informanten (IMs), die das alltägliche Leben im Auftrag des Staates überwachten.</p>
+    </div>
+    <div class="card" data-num="11">
+      <h3>111 km</h3>
+      <p>Aktenmaterial häufte die Stasi an — ausgerollt würde es von Berlin bis Leipzig reichen.</p>
+    </div>
+  </div>
+
+  <div class="file-card">
+    <div class="file-header">MfS · Hauptabteilung XX · Operativer Vorgang · Reg.-Nr. XX/1247/76</div>
+    <h3>Operative Personenkontrolle</h3>
+    <p>
+      Betreffende Person: <span class="redacted">Klaus-Dieter Hoffmann</span>, geb. <span class="redacted">14.03.1948</span>, wohnhaft in <span class="redacted">Leipzig, Karl-Marx-Platz 7</span>.
+    </p>
+    <p>
+      Begründung der Beobachtung: Verdacht auf Verbreitung „feindlich-negativer" Schriften. Kontakte zu Personen aus dem Umfeld der <span class="redacted">Friedensbewegung</span>. Teilnahme an nicht genehmigten Treffen.
+    </p>
+    <p style="font-size:0.75rem; font-family:'Courier Prime',monospace; color:rgba(44,40,32,0.45); margin-top:1.5rem;">
+      * Diese Karte ist ein illustratives Beispiel. Namen und Daten sind fiktiv.
+    </p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MEDIEN -->
+<section id="medien">
+  <div class="section-label">03 · Medienkontrolle</div>
+  <h2>Wenn die Zeitung lügt</h2>
+  <p>
+    Alle Massenmedien der DDR — Zeitungen, Radio, Fernsehen, Verlage — standen unter direkter Kontrolle der SED. Das <em>Neue Deutschland</em> war das Zentralorgan der Partei. Westfernsehen war verboten, aber heimlich weit verbreitet — besonders ab den 1970er Jahren.
+  </p>
+  <p>
+    Jeder Verlag benötigte eine staatliche Druckgenehmigung. Bücher wurden zensiert, gestrichen oder gar nicht erst zugelassen. Schriftsteller, die trotzdem schrieben, griffen zur Selbstzensur — oder zur Schreibmaschine im Keller.
+  </p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-year">1952</div>
+      <h3>Gründung der Hauptverwaltung Verlage</h3>
+      <p>Staatliche Behörde zur Überwachung aller Druckerzeugnisse. Kein Buch erscheint ohne Genehmigung.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1961</div>
+      <h3>Mauerbau und Informationsabschottung</h3>
+      <p>Mit dem Bau der Berliner Mauer wird auch der Informationsfluss aus dem Westen massiv eingeschränkt.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1976</div>
+      <h3>Ausbürgerung Wolf Biermanns</h3>
+      <p>Der Liedermacher wird nach einem Konzert im Westen ausgebürgert — ein Schock für die Kulturszene der DDR.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1989</div>
+      <h3>Zusammenbruch der Zensur</h3>
+      <p>Mit den Montagsdemonstrationen und dem Fall der Mauer bricht das System der Medienkontrolle zusammen.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- METHODEN -->
+<section id="methoden">
+  <div class="section-label">04 · Methoden der Unterdrückung</div>
+  <h2>Zermürbung als Staatsstrategie</h2>
+  <p>
+    Die Stasi entwickelte eine besondere Technik: die sogenannte <em>Zersetzung</em>. Ziel war nicht unbedingt Verhaft, sondern die psychische Destabilisierung von Personen, die als Bedrohung galten. Anonyme Briefe, manipulierte Gegenstände, geflüsterte Gerüchte — der Staat griff ins Innerste des Privatlebens.
+  </p>
+
+  <div class="card-grid">
+    <div class="card" data-num="1">
+      <h3>Zersetzung</h3>
+      <p>Psychologische Kriegsführung gegen Einzelpersonen: falsche Gerüchte, heimliche Einbrüche, Sabotage des Berufslebens.</p>
+    </div>
+    <div class="card" data-num="2">
+      <h3>Berufsverbote</h3>
+      <p>Wer politisch unbequem war, verlor Arbeit, Studienplatz und gesellschaftliche Teilhabe.</p>
+    </div>
+    <div class="card" data-num="3">
+      <h3>Verhöre</h3>
+      <p>Stunden- oder tagelange Verhöre in der Untersuchungshaftanstalt, oft ohne konkrete Anklage.</p>
+    </div>
+    <div class="card" data-num="4">
+      <h3>Postüberwachung</h3>
+      <p>Briefe wurden systematisch geöffnet, gelesen, kopiert — und oft wieder zugeklebt, ohne dass es jemand merkte.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BANNER -->
+<div class="banner-section" id="widerstand">
+  <h2>Und dennoch gab es Widerstand.</h2>
+  <p>Trotz Überwachung und Repression schrieben Menschen weiter, sammelten sich in Kirchen, druckten heimlich Texte — und veränderten schließlich die Geschichte.</p>
+</div>
+
+<!-- WIDERSTAND -->
+<section>
+  <div class="section-label">05 · Widerstand &amp; Mut</div>
+  <h2>Stimmen gegen das Schweigen</h2>
+  <p>
+    Untergrundverlage, sogenannte <em>Samisdat</em>-Drucke, kirchliche Schutzräume und mutige Einzelpersonen hielten die freie Meinung am Leben. Die evangelische Kirche bot oft den einzigen Raum für offene Diskussion.
+  </p>
+  <p>
+    Schriftstellerinnen und Schriftsteller wie Christa Wolf, Heiner Müller oder Reiner Kunze navigierten zwischen Anpassung und Widerstand — und schufen dabei Werke von bleibender Bedeutung.
+  </p>
+
+  <div class="quote-block">
+    <p>„Der Himmel über der Stadt war schmutzig und unecht, wie immer im Herbst."</p>
+    <div class="quote-attr">— Christa Wolf, „Der geteilte Himmel" (1963)</div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card" data-num="K">
+      <h3>Kirchliche Friedensgruppen</h3>
+      <p>Unter dem Schutz der Kirche entstanden Friedens-, Umwelt- und Bürgerrechtsbewegungen — der Keim der Wende.</p>
+    </div>
+    <div class="card" data-num="S">
+      <h3>Samisdat & Untergrunddruck</h3>
+      <p>Handgetippte und fotokopierte Texte kursierten im Verborgenen. Jede Kopie war ein kleiner Akt des Widerstands.</p>
+    </div>
+    <div class="card" data-num="W">
+      <h3>Die Wende 1989</h3>
+      <p>Die Montagsdemonstrationen in Leipzig und anderen Städten zwangen das Regime schließlich in die Knie.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ERBE -->
+<section id="erbe">
+  <div class="section-label">06 · Erbe &amp; Erinnerung</div>
+  <h2>Was bleibt?</h2>
+  <p>
+    Nach dem Fall der Mauer öffnete die Gauck-Behörde (heute BStU) die Stasi-Akten. Millionen Menschen konnten zum ersten Mal nachlesen, was der Staat über sie wusste — und wer sie bespitzelt hatte. Für viele war das ein tiefer Einschnitt.
+  </p>
+  <p>
+    Die Geschichte der Zensur in der DDR mahnt uns: Meinungsfreiheit ist kein Selbstverständnis. Sie muss erkämpft, verteidigt und gelebt werden — jeden Tag.
+  </p>
+
+  <div class="quote-block">
+    <p>„Wir sind das Volk."</p>
+    <div class="quote-attr">— Ruf der Demonstranten auf den Straßen der DDR, Herbst 1989</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Schulprojekt · Meinungsfreiheit &amp; Zensur in der DDR · 1949–1990</p>
+  <p style="margin-top:0.5rem;">Quellen: Bundesbeauftragte für Stasi-Unterlagen (BStU) · Bundeszentrale für politische Bildung · Zeitzeugenbefragungen</p>
+</footer>
+
+</body>
+</html>
